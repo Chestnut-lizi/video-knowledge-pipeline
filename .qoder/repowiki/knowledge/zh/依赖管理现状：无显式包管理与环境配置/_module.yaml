@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: dependency_management
+title: 依赖管理现状：无显式包管理与环境配置
+scope: []
+source_files:
+    - .env.example
+    - .qoder/pipeline_spec.md
+    - .qoder/skills/video-knowledge-extractor/SKILL.md
+    - .qoder/skills/video-editor/SKILL.md
+    - .qoder/skills/style-matcher/SKILL.md
+depends_on: []
+related_to: []

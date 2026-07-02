@@ -1,0 +1,58 @@
+schema_version: 1
+module_path: ""
+title: 视频知识提取与自动化制作流水线
+scope:
+    - .gitignore
+    - .env.example
+    - .qoder\agents\video-production-agent.md
+    - .qoder\pipeline_spec.md
+    - .qoder\skills\knowledge-synthesizer\SKILL.md
+    - .qoder\skills\knowledge-synthesizer\prompts.md
+    - .qoder\skills\knowledge-synthesizer\strategies.md
+    - .qoder\skills\script-generator\SKILL.md
+    - .qoder\skills\style-matcher\SKILL.md
+    - .qoder\skills\video-editor\SKILL.md
+    - .qoder\skills\video-knowledge-extractor\SKILL.md
+    - 10基础.png
+    - 10进阶.png
+    - 11基础.png
+    - 11进阶.png
+    - 12基础.png
+    - 12进阶.png
+    - 13基础.png
+    - 13进阶.png
+    - 14基础.png
+    - 14进阶.png
+    - 15基础.png
+    - 15进阶.png
+    - 16基础.png
+    - 16进阶.png
+    - 17基础.png
+    - 17进阶.png
+    - 18基础.png
+    - 18进阶.png
+    - 19基础.png
+    - 19基础2.png
+    - 19进阶.png
+    - 20.png
+    - 21-1.png
+    - 21-2.png
+    - 21-3.png
+    - 21-4.png
+    - 21-5.png
+    - 21-6.png
+    - 7-进阶.png
+    - 7基础.png
+    - 7进阶.png
+    - 9基础.png
+    - 9进阶.png
+    - 作业8.png
+    - 作业8进阶.png
+    - 图1.png
+    - 图2.png
+    - 更改1.png
+    - 更改2 .png
+    - 示例.png
+source_files: []
+depends_on: []
+related_to: []

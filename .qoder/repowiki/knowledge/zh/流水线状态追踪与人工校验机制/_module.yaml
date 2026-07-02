@@ -1,0 +1,9 @@
+schema_version: 1
+module_path: error_handling
+title: 流水线状态追踪与人工校验机制
+scope: []
+source_files:
+    - .qoder/pipeline_spec.md
+    - .qoder/agents/video-production-agent.md
+depends_on: []
+related_to: []

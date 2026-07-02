@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频知识提取系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- 头部 -->
+        <header>
+            <h1>视频知识提取系统</h1>
+            <p class="subtitle">粘贴视频链接 → 自动提取 → 人工审核 → 生成脚本 → 视频剪辑</p>
+        </header>
+
+        <!-- 输入区 -->
+        <div class="input-section">
+            <div class="input-row">
+                <input type="text" id="urlInput"
+                    placeholder="粘贴 B站 / 小红书 / YouTube 视频链接（或含标题的分享文本）..."
+                    autocomplete="off" />
+                <button id="startBtn" onclick="startProcess()">开始提取</button>
+            </div>
+        </div>
+
+        <!-- 自动步骤进度 -->
+        <div class="progress-section" id="progressSection">
+            <h2>自动处理进度</h2>
+            <div class="steps-grid" id="stepsGrid">
+                {% for step_id, step_label in steps %}
+                <div class="step-card" id="step-{{ step_id }}">
+                    <div class="step-icon">
+                        <span class="icon-pending">○</span>
+                        <span class="icon-running" style="display:none">
+                            <svg class="spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4"/></svg>
+                        </span>
+                        <span class="icon-done" style="display:none">✓</span>
+                        <span class="icon-failed" style="display:none">✗</span>
+                    </div>
+                    <div class="step-info">
+                        <div class="step-name">{{ step_label }}</div>
+                        <div class="step-detail" id="detail-{{ step_id }}">等待中</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- 逐字稿面板 -->
+        <div class="transcript-section" id="transcriptSection" style="display:none">
+            <div class="section-header">
+                <h2>📝 逐字稿</h2>
+                <span class="transcript-meta" id="transcriptMeta"></span>
+            </div>
+            <div class="transcript-content" id="transcriptContent"></div>
+        </div>
+
+        <!-- 关键帧图库 -->
+        <div class="frames-section" id="framesSection" style="display:none">
+            <div class="section-header">
+                <h2>🖼️ 关键帧</h2>
+                <div class="section-header-right">
+                    <span class="frames-meta" id="framesMeta"></span>
+                    <button class="view-frames-btn" id="viewFramesBtn" onclick="toggleFramesView()">查看关键帧</button>
+                </div>
+            </div>
+            <div class="frames-grid" id="framesGrid" style="display:none"></div>
+        </div>
+
+        <!-- 帧放大弹窗 -->
+        <div class="frame-modal" id="frameModal" style="display:none" onclick="closeFrameModal()">
+            <span class="modal-close">✕</span>
+            <img id="frameModalImg" src="" alt="关键帧放大" />
+        </div>
+
+        <!-- 手动操作区 -->
+        <div class="manual-section" id="manualSection" style="display:none">
+            <h2>⚙️ 后续处理</h2>
+            <p class="manual-hint">自动提取已完成，请按顺序点击下方按钮继续：</p>
+
+            <div class="manual-buttons">
+                <!-- 知识合并筛选总结 -->
+                <div class="manual-row">
+                    <button id="btnSynthesize" class="btn-manual" onclick="runManualStage('synthesize')">
+                        <span class="btn-icon">🔀</span>
+                        <span>知识合并筛选总结</span>
+                    </button>
+                    <span class="btn-status" id="statusSynthesize"></span>
+                </div>
+
+                <!-- 生成脚本 -->
+                <div class="manual-row">
+                    <button id="btnScript" class="btn-manual" disabled onclick="runManualStage('script')">
+                        <span class="btn-icon">📜</span>
+                        <span>生成脚本</span>
+                    </button>
+                    <span class="btn-status" id="statusScript"></span>
+                </div>
+
+                <!-- 视频剪辑 -->
+                <div class="manual-row">
+                    <button id="btnEdit" class="btn-manual" disabled onclick="toggleEditPanel()">
+                        <span class="btn-icon">🎬</span>
+                        <span>视频剪辑</span>
+                    </button>
+                    <span class="btn-status" id="statusEdit"></span>
+                </div>
+            </div>
+
+            <!-- 视频剪辑面板 -->
+            <div class="edit-panel" id="editPanel" style="display:none">
+                <h3>选择视频来源</h3>
+                <div class="edit-options">
+                    <div class="edit-option" id="editOptionRef" onclick="selectEditMode('reference')">
+                        <span class="option-icon">🎞️</span>
+                        <div class="option-label">参考视频</div>
+                        <div class="option-desc">使用下载的原始视频作为素材</div>
+                    </div>
+                    <div class="edit-option" id="editOptionUpload" onclick="selectEditMode('upload')">
+                        <span class="option-icon">📤</span>
+                        <div class="option-label">本地视频上传</div>
+                        <div class="option-desc">上传自己录制的视频进行剪辑</div>
+                    </div>
+                </div>
+
+                <!-- 上传区域 -->
+                <div class="upload-area" id="uploadArea" style="display:none">
+                    <input type="file" id="videoFileInput" accept="video/*" onchange="onVideoSelected(this)" />
+                    <label for="videoFileInput" class="upload-label">
+                        <span class="upload-icon">📁</span>
+                        <span id="uploadText">点击选择本地视频文件</span>
+                    </label>
+                    <div id="uploadStatus" class="upload-status"></div>
+                </div>
+
+                <!-- 开始剪辑按钮 -->
+                <button id="btnStartEdit" class="btn-manual btn-edit-start" style="display:none" onclick="startEdit()">
+                    <span class="btn-icon">▶</span>
+                    <span>开始剪辑</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 输出下载区 -->
+        <div class="output-section" id="outputSection" style="display:none">
+            <h2>📥 输出文件</h2>
+            <div class="output-buttons">
+                <a id="dlKnowledge" class="download-btn" href="/api/download/knowledge" download>
+                    <span class="dl-icon">📄</span>
+                    <span>知识总结</span>
+                    <span class="dl-ext">.md</span>
+                </a>
+                <a id="dlScript" class="download-btn" href="/api/download/script" download>
+                    <span class="dl-icon">📜</span>
+                    <span>分镜脚本</span>
+                    <span class="dl-ext">.md</span>
+                </a>
+                <a id="dlVoiceover" class="download-btn" href="/api/download/voiceover" download>
+                    <span class="dl-icon">🎙️</span>
+                    <span>口播稿</span>
+                    <span class="dl-ext">.txt</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 日志 -->
+        <div class="log-section" id="logSection" style="display:none">
+            <h3>运行日志</h3>
+            <div class="log-output" id="logOutput"></div>
+        </div>
+
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

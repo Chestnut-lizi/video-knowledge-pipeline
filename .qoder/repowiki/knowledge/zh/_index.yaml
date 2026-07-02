@@ -1,0 +1,113 @@
+# 知识卡导出索引文件
+schema_version: 1
+locale: zh-CN
+branch: Q0DeR-MaG1C-BrAnCh-Fo2-NoN-GiT-Or-No-C0MmIt
+nodes_managed: true
+exported_at: "2026-06-29T11:45:14Z"
+modules:
+    "":
+        dir_name: 视频知识提取与自动化制作流水线
+        title: 视频知识提取与自动化制作流水线
+        scope:
+            - .gitignore
+            - .env.example
+            - .qoder\agents\video-production-agent.md
+            - .qoder\pipeline_spec.md
+            - .qoder\skills\knowledge-synthesizer\SKILL.md
+            - .qoder\skills\knowledge-synthesizer\prompts.md
+            - .qoder\skills\knowledge-synthesizer\strategies.md
+            - .qoder\skills\script-generator\SKILL.md
+            - .qoder\skills\style-matcher\SKILL.md
+            - .qoder\skills\video-editor\SKILL.md
+            - .qoder\skills\video-knowledge-extractor\SKILL.md
+            - 10基础.png
+            - 10进阶.png
+            - 11基础.png
+            - 11进阶.png
+            - 12基础.png
+            - 12进阶.png
+            - 13基础.png
+            - 13进阶.png
+            - 14基础.png
+            - 14进阶.png
+            - 15基础.png
+            - 15进阶.png
+            - 16基础.png
+            - 16进阶.png
+            - 17基础.png
+            - 17进阶.png
+            - 18基础.png
+            - 18进阶.png
+            - 19基础.png
+            - 19基础2.png
+            - 19进阶.png
+            - 20.png
+            - 21-1.png
+            - 21-2.png
+            - 21-3.png
+            - 21-4.png
+            - 21-5.png
+            - 21-6.png
+            - 7-进阶.png
+            - 7基础.png
+            - 7进阶.png
+            - 9基础.png
+            - 9进阶.png
+            - 作业8.png
+            - 作业8进阶.png
+            - 图1.png
+            - 图2.png
+            - 更改1.png
+            - 更改2 .png
+            - 示例.png
+        source_files: []
+        children: []
+        depends_on: []
+        related_to: []
+    build_system:
+        dir_name: 基于 Agent 的无构建脚本流水线
+        title: 基于 Agent 的无构建脚本流水线
+        scope: []
+        source_files:
+            - .qoder/agents/video-production-agent.md
+            - .qoder/pipeline_spec.md
+            - .env.example
+            - .gitignore
+        children: []
+        depends_on: []
+        related_to: []
+    configuration_system:
+        dir_name: 基于环境变量的流水线配置系统
+        title: 基于环境变量的流水线配置系统
+        scope: []
+        source_files:
+            - .env.example
+            - .gitignore
+            - .qoder/agents/video-production-agent.md
+            - .qoder/pipeline_spec.md
+        children: []
+        depends_on: []
+        related_to: []
+    dependency_management:
+        dir_name: 依赖管理现状：无显式包管理与环境配置
+        title: 依赖管理现状：无显式包管理与环境配置
+        scope: []
+        source_files:
+            - .env.example
+            - .qoder/pipeline_spec.md
+            - .qoder/skills/video-knowledge-extractor/SKILL.md
+            - .qoder/skills/video-editor/SKILL.md
+            - .qoder/skills/style-matcher/SKILL.md
+        children: []
+        depends_on: []
+        related_to: []
+    error_handling:
+        dir_name: 流水线状态追踪与人工校验机制
+        title: 流水线状态追踪与人工校验机制
+        scope: []
+        source_files:
+            - .qoder/pipeline_spec.md
+            - .qoder/agents/video-production-agent.md
+        children: []
+        depends_on: []
+        related_to: []

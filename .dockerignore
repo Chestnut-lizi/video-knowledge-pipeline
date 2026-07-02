@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 输出缓存（部署环境不携带本地数据）
+output/
+
+# 环境变量（通过 Railway Dashboard 配置）
+.env
+.env.local
+
+# IDE / Git
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# 临时文件
+*.tmp
+*.log
+web/_*.txt
+web/_*.json
+web/test_*.py
+web/verify_*.py
+web/check_*.py
+web/fix_*.py
+web/dump_*.py
+web/retranscribe*.py
+web/final_*.py

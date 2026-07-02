@@ -1,0 +1,19 @@
+# 忽略输出产物
+output/
+
+# 忽略环境配置（含密钥）
+.env
+
+# 忽略临时文件
+*.tmp
+*.log
+temp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 系统文件
+.DS_Store
+Thumbs.db
